@@ -47,7 +47,17 @@ Exit codes: 0 = all stages that ran passed and every rule held; 1 = a stage fail
 
 ## Sample output
 
-Real CI run (Linux, all six stages): pending CI.
+Real CI run (GitHub Actions, Linux, Python 3.14, `python -m wib run --require-all --out ci-out`):
+
+```text
+[1/6] orders     passed  6 orders, 19 lines, 940 files: 6
+[2/6] edi-in     passed  5 accepted, 1 held (DEMO-ORD-1003: QTY001) -> 997 AK9*R
+[3/6] wave       passed  pick list 14 lines, 10 pallets, 1 unplaced line
+[4/6] labels     passed  10 SSCC labels, all valid
+[5/6] edi-out    passed  5 x 945, 0 findings
+[6/6] notify     passed  5 events, 2 retries, 0 dead letters
+checks: XCHK001..XCHK007 held
+```
 
 Real local run on a machine without Go and Rust (`python demo.py`, exit code 0):
 
