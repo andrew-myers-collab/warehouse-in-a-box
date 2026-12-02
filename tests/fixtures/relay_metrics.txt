@@ -1,0 +1,15 @@
+relay_events_received_total 6
+relay_events_duplicate_total 1
+relay_delivery_attempts_total 24
+relay_deliveries_succeeded_total 12
+relay_delivery_retries_total 10
+relay_dead_lettered_total 2
+relay_replayed_total 2
+relay_events_unrouted_total 0
+relay_recovered_on_start 0
+relay_queue_pending 0
+relay_queue_dead 0
+relay_delivery_latency_seconds_sum{target="billing"} 0.003096
+relay_delivery_latency_seconds_count{target="billing"} 15
+relay_delivery_latency_seconds_sum{target="wms"} 0.001462
+relay_delivery_latency_seconds_count{target="wms"} 9

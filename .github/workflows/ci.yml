@@ -1,0 +1,59 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    env:
+      WIB_REPOS: _deps
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: andrew-myers-collab/x12-edi-validator
+          path: _deps/x12-edi-validator
+      - uses: actions/checkout@v4
+        with:
+          repository: andrew-myers-collab/pallet-wave-estimator
+          path: _deps/pallet-wave-estimator
+      - uses: actions/checkout@v4
+        with:
+          repository: andrew-myers-collab/gs1-toolkit-rs
+          path: _deps/gs1-toolkit-rs
+      - uses: actions/checkout@v4
+        with:
+          repository: andrew-myers-collab/event-relay-go
+          path: _deps/event-relay-go
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+          cache: false
+      - name: Set up Rust
+        run: rustup update stable && rustup default stable
+      - name: Install
+        run: python --version
+      - name: Tests
+        run: python -m unittest discover -s tests -t .
+      - name: Demo
+        run: python -m wib run --require-all --out ci-out
+      - name: Upload run output
+        if: runner.os == 'Linux' && matrix.python == '3.14'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-out
+          path: ci-out/
